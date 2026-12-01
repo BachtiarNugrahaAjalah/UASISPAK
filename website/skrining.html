@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skrining — HemoFuzzy</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="app">
+
+  <header class="app-header">
+    <div class="app-hero">
+      <div class="container app-hero-inner">
+        <a href="index.html" class="logo logo-light" aria-label="Kembali ke beranda">
+          <img src="assets/img/logo.svg" alt="" width="32" height="32"><span>Hemo<b>Fuzzy</b></span>
+        </a>
+        <a href="index.html" class="back-link">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-5-5 5 5 5"/></svg> Beranda
+        </a>
+      </div>
+      <div class="container app-title">
+        <h1>Skrining Anemia</h1>
+        <p>Fuzzy Logic Mamdani · Ambang batas hemoglobin WHO 2024 · Inferensi oleh server Python</p>
+      </div>
+    </div>
+    <div class="tabbar">
+      <nav class="container tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="diagnosa" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6m-5 0v5L5 18a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V4"/></svg>Diagnosa</button>
+        <button class="tab" role="tab" data-tab="dataset" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Uji Dataset</button>
+        <button class="tab" role="tab" data-tab="pengetahuan" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zm0 16a2 2 0 0 1 2-2h13"/></svg>Basis Pengetahuan</button>
+        <div class="server-status" id="server-status" data-state="checking" title="Status server Python">
+          <i></i><span>Memeriksa server…</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- ============================ DIAGNOSA ============================ -->
+    <section id="tab-diagnosa" class="panel" role="tabpanel">
+      <div class="grid-diag">
+        <form id="form-diagnosa" class="card form-card" novalidate>
+          <div class="card-head">
+            <h2>Data Pasien</h2>
+            <span class="muted small">Isi dari lembar hasil pemeriksaan darah lengkap (CBC)</span>
+          </div>
+
+          <fieldset class="field">
+            <legend>Jenis kelamin <span class="muted">(dewasa ≥ 15 tahun)</span></legend>
+            <div class="segmented">
+              <input type="radio" name="gender" id="g-female" value="female" checked>
+              <label for="g-female">Wanita <span class="small muted">tidak hamil</span></label>
+              <input type="radio" name="gender" id="g-male" value="male">
+              <label for="g-male">Pria</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="in-hb">Hemoglobin (Hb)</label>
+            <div class="input-unit"><input id="in-hb" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 12,5"><span>g/dL</span></div>
+            <small class="hint">Normal: ≥ 12,0 (wanita) · ≥ 13,0 (pria)</small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="in-mcv">MCV</label>
+              <div class="input-unit"><input id="in-mcv" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 88"><span>fL</span></div>
+              <small class="hint">Normal: 80 – 100</small>
+            </div>
+            <div class="field">
+              <label for="in-mch">MCH</label>
+              <div class="input-unit"><input id="in-mch" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 29"><span>pg</span></div>
+              <small class="hint">Normal: 26 – 33</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-mchc">MCHC</label>
+            <div class="input-unit"><input id="in-mchc" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 33"><span>g/dL</span></div>
+            <small class="hint">Normal: 32 – 36</small>
+          </div>
+
+          <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="btn-proses">Proses Diagnosa</button>
+            <button type="reset" class="btn btn-outline">Kosongkan</button>
+          </div>
+
+          <div class="presets">
+            <span class="muted small">Atau coba contoh kasus:</span>
+            <div class="preset-list">
+              <button type="button" class="chip" data-preset="female,10.2,74,24,30.5">Studi kasus dokumen</button>
+              <button type="button" class="chip" data-preset="male,14.5,90,30,34">Pria normal</button>
+              <button type="button" class="chip" data-preset="female,11.5,88,29,33">Ringan normositik</button>
+              <button type="button" class="chip" data-preset="female,11,108,32,33">Makrositik</button>
+              <button type="button" class="chip" data-preset="female,6.5,70,20,28">Anemia berat</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="result-col" aria-live="polite">
+          <div id="result-empty" class="card empty">
+            <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Hasil akan tampil di sini</h3>
+            <p>Isi data pasien lalu tekan <strong>Proses Diagnosa</strong>, atau pilih salah satu contoh kasus.
+              Anda juga akan melihat langkah perhitungan fuzzy-nya.</p>
+          </div>
+
+          <div id="result" hidden>
+            <div class="card result-card" id="result-card">
+              <div class="result-top">
+                <div>
+                  <span class="eyebrow">Hasil Skrining</span>
+                  <div class="status" id="r-status">—</div>
+                  <p class="severity" id="r-severity"></p>
+                </div>
+                <div class="score-ring" id="r-ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                    <circle class="ring-fg" id="r-ring-fg" cx="60" cy="60" r="52"/>
+                  </svg>
+                  <div class="ring-text"><b id="r-score">0</b><span>Skor Risiko</span></div>
+                </div>
+              </div>
+
+              <div class="gauge" aria-hidden="true">
+                <div class="gauge-track">
+                  <span class="seg seg-normal" style="width:28%"></span><span class="seg seg-ringan" style="width:27%"></span>
+                  <span class="seg seg-sedang" style="width:25%"></span><span class="seg seg-berat" style="width:20%"></span>
+                </div>
+                <span class="gauge-marker" id="r-marker"></span>
+                <div class="gauge-labels"><span style="left:0">0</span><span style="left:28%">28</span>
+                  <span style="left:55%">55</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+              </div>
+
+              <div class="facts">
+                <div class="fact"><span class="fact-ico" aria-hidden="true"><i class="cell-ico" id="r-cell"></i></span>
+                  <div><dt>Morfologi sel darah merah</dt><dd id="r-morph"></dd></div></div>
+                <div class="fact"><span class="fact-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span>
+                  <div><dt>Prediksi biner</dt><dd id="r-binary"></dd></div></div>
+              </div>
+              <div id="r-clip" class="alert alert-info" hidden></div>
+              <div class="engine-badge" id="r-engine"></div>
+              <p class="disclaimer">⚠ Alat bantu skrining edukatif, <strong>bukan</strong> pengganti diagnosis medis.
+                Konsultasikan dengan dokter atau tenaga kesehatan.</p>
+            </div>
+
+            <h3 class="step-title"><span>1</span> Fuzzifikasi: derajat keanggotaan input</h3>
+            <div class="mf-grid" id="mf-grid"></div>
+
+            <h3 class="step-title"><span>2</span> Inferensi: aturan aktif (α-predikat &gt; 0)</h3>
+            <div class="card table-card">
+              <table class="rules-table">
+                <thead><tr><th>Kode</th><th>Kondisi (IF)</th><th class="no-upper">α-PREDIKAT</th><th>Konsekuen</th></tr></thead>
+                <tbody id="r-rules"></tbody>
+              </table>
+            </div>
+
+            <h3 class="step-title"><span>3</span> Agregasi MAX &amp; defuzzifikasi centroid</h3>
+            <div class="card">
+              <div id="out-chart"></div>
+              <p class="muted small" id="out-caption"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DATASET ============================ -->
+    <section id="tab-dataset" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Uji Banyak Data (CSV)</h2>
+          <span class="muted small">Contoh: Anemia Dataset Kaggle (Rao, 2022). File dibaca di browser, lalu datanya dikirim ke server Python untuk diinferensi.</span>
+        </div>
+        <form id="form-dataset" class="upload-row">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="in-file" accept=".csv,text/csv">
+            <span class="dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <span id="dz-text"><strong>Pilih file CSV</strong> atau seret ke sini</span>
+          </label>
+          <button type="submit" class="btn btn-primary" id="btn-uji">Jalankan Pengujian</button>
+        </form>
+        <div class="csv-help">
+          <p class="small">Kolom wajib: <code>Gender</code> (0 = Pria, 1 = Wanita), <code>Hemoglobin</code>, <code>MCV</code>,
+            <code>MCH</code>, <code>MCHC</code>. Kolom <code>Result</code> (0 = Normal, 1 = Anemia) opsional; jika ada, sistem menghitung
+            akurasi, precision, recall, dan F1-score.</p>
+          <button type="button" class="btn-link small" id="btn-template">Unduh contoh CSV</button>
+        </div>
+        <div id="ds-error" class="alert alert-error" role="alert" hidden></div>
+      </div>
+
+      <div id="ds-result" hidden>
+        <div class="engine-badge engine-badge-block" id="ds-engine"></div>
+        <div id="ds-skipped" class="alert alert-warn" hidden></div>
+        <div class="metric-grid" id="ds-metrics"></div>
+        <div class="grid-2">
+          <div class="card" id="ds-cm-card"><h3 class="card-title">Confusion Matrix</h3><div id="ds-cm"></div></div>
+          <div class="card"><h3 class="card-title">Distribusi Kategori Prediksi</h3><div id="ds-dist"></div></div>
+        </div>
+        <div class="card table-card">
+          <div class="table-toolbar">
+            <h3 class="card-title">Hasil per Data</h3>
+            <div class="toolbar-right">
+              <select id="ds-filter" aria-label="Filter hasil">
+                <option value="all">Semua data</option>
+                <option value="wrong">Prediksi salah</option>
+                <option value="right">Prediksi benar</option>
+                <option value="anemia">Prediksi anemia</option>
+              </select>
+              <button class="btn btn-outline" id="btn-download">Unduh hasil (.csv)</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Baris</th><th>JK</th><th>Hb</th><th>MCV</th><th>MCH</th><th>MCHC</th>
+                <th>Label</th><th>Prediksi</th><th>Skor</th><th>Kategori</th><th>Morfologi</th></tr></thead>
+              <tbody id="ds-rows"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="ds-pager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== BASIS PENGETAHUAN ======================== -->
+    <section id="tab-pengetahuan" class="panel" role="tabpanel" hidden>
+      <div class="card table-card">
+        <h3 class="card-title">Basis Aturan (IF–THEN)</h3>
+        <table class="rules-table">
+          <thead><tr><th>Kode</th><th>Kondisi (IF)</th><th>Bobot</th><th>Konsekuen (THEN)</th></tr></thead>
+          <tbody id="kb-rules"></tbody>
+        </table>
+      </div>
+
+      <div class="kb-head">
+        <h3 class="step-title">Fungsi keanggotaan input</h3>
+        <div class="segmented segmented-sm" id="kb-gender">
+          <input type="radio" name="kbg" id="kbg-f" value="female" checked><label for="kbg-f">Wanita</label>
+          <input type="radio" name="kbg" id="kbg-m" value="male"><label for="kbg-m">Pria</label>
+        </div>
+      </div>
+      <div class="mf-grid" id="kb-mf"></div>
+
+      <h3 class="step-title">Fungsi keanggotaan output (Skor Risiko 0–100)</h3>
+      <div class="card">
+        <div id="kb-out"></div>
+        <table class="mini-table">
+          <thead><tr><th>Kategori</th><th>Rentang skor</th><th>Interpretasi</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-normal">Normal</span></td><td>&lt; 28</td><td>Tidak terindikasi anemia</td></tr>
+            <tr><td><span class="badge badge-ringan">Anemia Ringan</span></td><td>28 – 54,9</td><td>Evaluasi pola makan / pemeriksaan lanjutan</td></tr>
+            <tr><td><span class="badge badge-sedang">Anemia Sedang</span></td><td>55 – 79,9</td><td>Disarankan konsultasi dokter</td></tr>
+            <tr><td><span class="badge badge-berat">Anemia Berat</span></td><td>≥ 80</td><td>Prioritas rujukan medis segera</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer container">
+    <span>HemoFuzzy · Tugas UAS Sistem Pakar</span>
+    <span>Alat bantu skrining edukatif, bukan pengganti diagnosis medis.</span>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/fuzzy-engine.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

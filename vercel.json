@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "website",
+  "functions": {
+    "api/main.py": {
+      "includeFiles": "fuzzy_anemia_engine.py",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/main" }
+  ]
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Dokumen kerja (tidak perlu ikut di-deploy)
+*.docx
+~$*
+
+# Dataset & hasil lokal
+anemia.csv
+hasil_prediksi*.csv

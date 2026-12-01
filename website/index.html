@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HemoFuzzy — Sistem Pakar Skrining Anemia</title>
+  <meta name="description" content="Sistem pakar skrining dini anemia berbasis Fuzzy Logic Mamdani dan ambang batas hemoglobin WHO 2024.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="landing">
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="HemoFuzzy — beranda">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span>Hemo<b>Fuzzy</b></span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#anemia">Tentang Anemia</a>
+        <a href="#parameter">Parameter</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#hasil">Kategori Hasil</a>
+        <a href="skrining.html" class="btn btn-light btn-sm">Mulai Skrining</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="hero-cells" aria-hidden="true">
+      <i style="--x:8%;--y:18%;--s:74px;--d:19s;--r:-20deg"></i>
+      <i style="--x:86%;--y:12%;--s:52px;--d:23s;--r:30deg"></i>
+      <i style="--x:72%;--y:78%;--s:96px;--d:27s;--r:10deg"></i>
+      <i style="--x:18%;--y:82%;--s:44px;--d:17s;--r:50deg"></i>
+      <i style="--x:46%;--y:6%;--s:36px;--d:21s;--r:-40deg"></i>
+      <i style="--x:95%;--y:52%;--s:64px;--d:25s;--r:0deg"></i>
+      <i style="--x:38%;--y:92%;--s:58px;--d:22s;--r:70deg"></i>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill">Sistem Pakar · Fuzzy Mamdani · WHO 2024</span>
+        <h1>Kenali risiko <span class="grad">anemia</span> dari hasil cek darah Anda.</h1>
+        <p class="lead">Masukkan empat nilai dari pemeriksaan darah lengkap: Hb, MCV, MCH, dan MCHC. Dalam hitungan
+          detik, sistem pakar menilai tingkat keparahan anemia dan pola sel darah merah, lengkap dengan
+          langkah perhitungannya.</p>
+        <div class="hero-cta">
+          <a href="skrining.html" class="btn btn-primary btn-lg">Mulai Skrining
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5"/></svg></a>
+          <a href="#cara-kerja" class="btn btn-ghost-light btn-lg">Lihat cara kerja</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>4</b><span>parameter darah</span></li>
+          <li><b>12</b><span>aturan pakar</span></li>
+          <li><b>&lt;1 dtk</b><span>waktu analisis</span></li>
+        </ul>
+      </div>
+
+      <!-- Kartu pratinjau hasil (animasi) -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="preview-card">
+          <div class="pc-head">
+            <span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span>
+            <span class="pc-title">Hasil Skrining</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc-row">
+              <div>
+                <span class="pc-label">Status</span>
+                <div class="pc-status" id="pc-status">Anemia Sedang</div>
+              </div>
+              <div class="pc-score"><span id="pc-score">0</span><small>/100</small></div>
+            </div>
+            <div class="pc-gauge"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
+              <span class="pc-marker" id="pc-marker"></span></div>
+            <svg class="pc-chart" viewBox="0 0 300 110">
+              <defs>
+                <linearGradient id="pcfill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ff8a4c" stop-opacity=".75"/>
+                  <stop offset="1" stop-color="#ff8a4c" stop-opacity=".05"/>
+                </linearGradient>
+              </defs>
+              <g class="pc-grid"><line x1="0" x2="300" y1="100" y2="100"/><line x1="0" x2="300" y1="10" y2="10"/></g>
+              <polyline class="pc-set" points="0,10 45,10 90,100"/>
+              <polyline class="pc-set" points="60,100 120,10 180,100"/>
+              <polyline class="pc-set" points="225,100 264,10 300,10"/>
+              <polygon class="pc-area" points="150,100 210,10 255,100"/>
+              <line class="pc-centroid" x1="205" x2="205" y1="4" y2="100"/>
+            </svg>
+            <div class="pc-tags">
+              <span>Hb 10,2</span><span>MCV 74</span><span>MCH 24</span><span>MCHC 30,5</span>
+            </div>
+            <div class="pc-morph">Mikrositik Hipokromik <em>· indikasi defisiensi besi</em></div>
+          </div>
+        </div>
+        <div class="float-chip chip-a"><b>R6</b> α = 1,00</div>
+        <div class="float-chip chip-b">Centroid <b>68,33</b></div>
+      </div>
+    </div>
+    <a href="#anemia" class="scroll-hint" aria-label="Gulir ke bawah"><span></span></a>
+  </section>
+
+  <!-- ============================ ANEMIA ============================ -->
+  <section class="section" id="anemia">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">Tentang Anemia</span>
+        <h2>Ketika darah kekurangan pembawa oksigen</h2>
+        <p>Anemia adalah kondisi ketika kadar <strong>hemoglobin</strong> (protein dalam sel darah merah yang mengangkut
+          oksigen) berada di bawah batas normal. Akibatnya, jaringan tubuh tidak mendapat oksigen yang cukup.</p>
+        <p>Menurut WHO, anemia merupakan masalah kesehatan masyarakat global yang terutama dialami anak-anak, remaja putri,
+          dan wanita usia subur. Anemia sering tidak disadari karena gejalanya muncul perlahan. Karena itu, skrining
+          dini dari hasil laboratorium sangat membantu.</p>
+        <div class="callout">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.01"/></svg>
+          <p>Batas Hb normal menurut <strong>WHO 2024</strong>: ≥ 12,0 g/dL untuk wanita dan ≥ 13,0 g/dL untuk pria
+            (usia ≥ 15 tahun, tidak hamil).</p>
+        </div>
+      </div>
+      <div class="info-cards">
+        <article class="info-card reveal">
+          <div class="ic-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Gejala yang sering muncul</h3>
+          <ul><li>Mudah lelah dan lemas</li><li>Kulit dan bibir pucat</li><li>Pusing atau sakit kepala</li><li>Sesak napas saat beraktivitas</li></ul>
+        </article>
+        <article class="info-card reveal">
+          <div class="ic-icon"><svg viewBox="0 0 24 24"><path d="M12 3c3.5 4.8 7 8.9 7 12.6A7 7 0 0 1 5 15.6C5 11.9 8.5 7.8 12 3z"/></svg></div>
+          <h3>Penyebab umum</h3>
+          <ul><li>Kekurangan zat besi</li><li>Kekurangan vitamin B12 / asam folat</li><li>Penyakit kronis</li><li>Perdarahan atau kelainan genetik (thalassemia)</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PARAMETER ============================ -->
+  <section class="section section-tint" id="parameter">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Data yang Dianalisis</span>
+        <h2>Empat parameter dari pemeriksaan darah lengkap</h2>
+        <p>Nilai-nilai ini tercantum pada lembar hasil <em>Complete Blood Count</em> (CBC) dari laboratorium.</p>
+      </div>
+      <div class="param-grid">
+        <article class="param-card reveal">
+          <div class="pm-top"><span class="pm-abbr">Hb</span><span class="pm-unit">g/dL</span></div>
+          <h3>Hemoglobin</h3>
+          <p>Protein pengangkut oksigen. Ini indikator utama untuk menentukan ada tidaknya anemia dan tingkat keparahannya.</p>
+          <div class="pm-range"><span>Normal</span><b>≥ 12,0 ♀ · ≥ 13,0 ♂</b></div>
+        </article>
+        <article class="param-card reveal">
+          <div class="pm-top"><span class="pm-abbr">MCV</span><span class="pm-unit">fL</span></div>
+          <h3>Mean Corpuscular Volume</h3>
+          <p>Ukuran rata-rata sel darah merah, yaitu kecil (mikrositik), normal, atau besar (makrositik).</p>
+          <div class="pm-range"><span>Normal</span><b>80 – 100</b></div>
+        </article>
+        <article class="param-card reveal">
+          <div class="pm-top"><span class="pm-abbr">MCH</span><span class="pm-unit">pg</span></div>
+          <h3>Mean Corpuscular Hemoglobin</h3>
+          <p>Jumlah rata-rata hemoglobin di dalam setiap sel darah merah.</p>
+          <div class="pm-range"><span>Normal</span><b>26 – 33</b></div>
+        </article>
+        <article class="param-card reveal">
+          <div class="pm-top"><span class="pm-abbr">MCHC</span><span class="pm-unit">g/dL</span></div>
+          <h3>Mean Corpuscular Hb Concentration</h3>
+          <p>Kepekatan hemoglobin dalam sel darah merah. Nilai rendah berarti sel tampak pucat (hipokromik).</p>
+          <div class="pm-range"><span>Normal</span><b>32 – 36</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CARA KERJA ============================ -->
+  <section class="section" id="cara-kerja">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cara Kerja</span>
+        <h2>Logika fuzzy: menalar seperti seorang pakar</h2>
+        <p>Batas klinis tidak bersifat hitam-putih. Hb 11,9 dan 12,1 g/dL hampir sama, tetapi aturan kaku memisahkan
+          keduanya. Logika fuzzy memberi <em>zona transisi</em> yang halus, sehingga penilaiannya lebih mirip cara
+          seorang pakar menimbang.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal"><span class="step-num">01</span><h3>Input</h3>
+          <p>Jenis kelamin dan empat nilai CBC: Hb, MCV, MCH, MCHC.</p></li>
+        <li class="step reveal"><span class="step-num">02</span><h3>Fuzzifikasi</h3>
+          <p>Setiap nilai diubah menjadi derajat keanggotaan (μ) 0–1 pada kurva trapesium.</p></li>
+        <li class="step reveal"><span class="step-num">03</span><h3>Inferensi</h3>
+          <p>12 aturan IF–THEN dievaluasi dengan operator MIN/MAX menghasilkan α-predikat.</p></li>
+        <li class="step reveal"><span class="step-num">04</span><h3>Defuzzifikasi</h3>
+          <p>Area output digabung (MAX), lalu titik beratnya (centroid) menjadi Skor Risiko 0–100.</p></li>
+      </ol>
+
+      <!-- Demo interaktif -->
+      <div class="demo reveal" id="demo">
+        <div class="demo-controls">
+          <h3>Coba sendiri: geser nilai Hemoglobin</h3>
+          <p class="muted">Perhatikan bagaimana satu nilai Hb bisa menjadi anggota dua himpunan sekaligus di zona
+            transisi. Nilai MCV, MCH, dan MCHC dibuat normal.</p>
+          <div class="segmented" role="radiogroup" aria-label="Jenis kelamin">
+            <input type="radio" name="demo-g" id="dg-f" value="female" checked><label for="dg-f">Wanita</label>
+            <input type="radio" name="demo-g" id="dg-m" value="male"><label for="dg-m">Pria</label>
+          </div>
+          <label class="slider-label" for="demo-hb">Hemoglobin <output id="demo-hb-out">11,9</output> g/dL</label>
+          <input type="range" id="demo-hb" min="4" max="17.5" step="0.1" value="11.9">
+          <div class="demo-result" id="demo-result"></div>
+        </div>
+        <div class="demo-chart">
+          <div id="demo-chart"></div>
+          <div class="mf-chips" id="demo-chips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HASIL ============================ -->
+  <section class="section section-tint" id="hasil">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Keluaran Sistem</span>
+        <h2>Empat kategori, satu rekomendasi yang jelas</h2>
+        <p>Skor Risiko hasil defuzzifikasi dipetakan ke kategori keparahan beserta saran tindak lanjutnya.</p>
+      </div>
+      <div class="sev-grid">
+        <article class="sev-card sev-normal reveal"><span class="sev-range">Skor &lt; 28</span><h3>Normal</h3>
+          <p>Tidak terindikasi anemia. Pertahankan pola makan bergizi seimbang.</p></article>
+        <article class="sev-card sev-ringan reveal"><span class="sev-range">Skor 28 – 54,9</span><h3>Anemia Ringan</h3>
+          <p>Evaluasi pola makan dan pertimbangkan pemeriksaan lanjutan.</p></article>
+        <article class="sev-card sev-sedang reveal"><span class="sev-range">Skor 55 – 79,9</span><h3>Anemia Sedang</h3>
+          <p>Disarankan berkonsultasi dengan dokter.</p></article>
+        <article class="sev-card sev-berat reveal"><span class="sev-range">Skor ≥ 80</span><h3>Anemia Berat</h3>
+          <p>Prioritas rujukan medis segera.</p></article>
+      </div>
+
+      <div class="morph-strip reveal">
+        <h3>Plus: indikasi morfologi sel darah merah</h3>
+        <div class="morph-grid">
+          <div class="morph"><span class="cell-ico cell-small"></span><div><b>Mikrositik Hipokromik</b><span>Sel kecil &amp; pucat. Indikasi defisiensi besi / thalassemia</span></div></div>
+          <div class="morph"><span class="cell-ico"></span><div><b>Normositik Normokromik</b><span>Ukuran &amp; warna normal. Indikasi penyakit kronis / perdarahan</span></div></div>
+          <div class="morph"><span class="cell-ico cell-big"></span><div><b>Makrositik</b><span>Sel besar. Indikasi kekurangan vitamin B12 / asam folat</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA ============================ -->
+  <section class="cta">
+    <div class="container cta-inner reveal">
+      <div>
+        <h2>Punya hasil cek darah? Coba sekarang.</h2>
+        <p>Gratis dan tanpa mendaftar. Data diproses oleh mesin inferensi Python, tidak disimpan, dan tidak memerlukan identitas pasien.</p>
+      </div>
+      <a href="skrining.html" class="btn btn-light btn-lg">Mulai Skrining
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-footer"><img src="assets/img/logo.svg" alt="" width="30" height="30"><span>Hemo<b>Fuzzy</b></span></a>
+        <p class="footer-note">Sistem pakar skrining anemia berbasis Fuzzy Logic Mamdani dan ambang batas WHO 2024.
+          Dibuat untuk Tugas UAS mata kuliah Sistem Pakar.</p>
+        <p class="footer-warn">⚠ Hasil sistem ini adalah alat bantu skrining edukatif dan <strong>bukan</strong>
+          pengganti diagnosis medis. Selalu konsultasikan dengan dokter atau tenaga kesehatan.</p>
+      </div>
+      <div>
+        <h4>Referensi</h4>
+        <ul class="footer-refs">
+          <li>WHO (2024). Guideline on haemoglobin cutoffs to define anaemia.</li>
+          <li>MedlinePlus (2026). RBC indices.</li>
+          <li>StatPearls, NCBI (2024). CBC with Differential; Mean Corpuscular Volume.</li>
+          <li>Rao, B. R. (2022). Anemia Dataset. Kaggle.</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/fuzzy-engine.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
